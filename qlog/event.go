@@ -432,6 +432,21 @@ func (e MTUUpdated) Encode(enc *jsontext.Encoder, _ time.Time) error {
 	return h.err
 }
 
+type MTUMaxSize struct {
+	Value int
+}
+
+func (e MTUMaxSize) Name() string { return "recovery:mtu_maxsize" }
+
+func (e MTUMaxSize) Encode(enc *jsontext.Encoder, _ time.Time) error {
+	h := encoderHelper{enc: enc}
+	h.WriteToken(jsontext.BeginObject)
+	h.WriteToken(jsontext.String("mtu"))
+	h.WriteToken(jsontext.Uint(uint64(e.Value)))
+	h.WriteToken(jsontext.EndObject)
+	return h.err
+}
+
 // MetricsUpdated logs RTT and congestion metrics as defined in the
 // recovery:metrics_updated event.
 // The PTO count is logged via PTOCountUpdated.
