@@ -2436,6 +2436,13 @@ func (c *Conn) applyTransportParameters() {
 	if params.MaxUDPPayloadSize > 0 && params.MaxUDPPayloadSize < maxPacketSize {
 		maxPacketSize = params.MaxUDPPayloadSize
 	}
+
+	if c.qlogger != nil {
+		c.qlogger.RecordEvent(qlog.MTUMaxSize{
+			Value: int(maxPacketSize),
+		})
+	}
+
 	c.mtuDiscoverer = newMTUDiscoverer(
 		c.rttStats,
 		protocol.ByteCount(c.config.InitialPacketSize),

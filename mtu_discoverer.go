@@ -133,11 +133,11 @@ func (f *mtuFinder) init(start, max protocol.ByteCount) {
 		f.lost[i] = protocol.InvalidByteCount
 	}
 
-	if f.qlogger != nil {
-		f.qlogger.RecordEvent(qlog.MTUMaxSize{
-			Value: int(max),
-		})
-	}
+	// if f.qlogger != nil {
+	// 	f.qlogger.RecordEvent(qlog.MTUMaxSize{
+	// 		Value: int(max),
+	// 	})
+	// }
 }
 
 func (f *mtuFinder) done() bool {
@@ -257,9 +257,9 @@ func (h *mtuFinderAckHandler) OnLost(wire.Frame) {
 		}
 	}
 
-	if h.qlogger != nil {
-		h.qlogger.RecordEvent(qlog.MTUMaxSize{
-			Value: int(h.max()),
-		})
-	}
+	// if h.qlogger != nil {
+	// 	h.qlogger.RecordEvent(qlog.MTUMaxSize{
+	// 		Value: int(h.max()),
+	// 	})
+	// }
 }
